@@ -11,7 +11,7 @@
 <div style="width: fit-content;">
 
 ```python
-GET /project/robot/joint_states
+GET /project/robot/joints/joint_states
 ````
 
 </div>
@@ -61,7 +61,7 @@ GET /project/robot/joint_states
 
 ```python
 request url:
-GET /project/robot/joint_states?jno_start=1&jno_n=6
+GET /project/robot/joints/joint_states?jno_start=1&jno_n=6
 
 response-body:
 {
