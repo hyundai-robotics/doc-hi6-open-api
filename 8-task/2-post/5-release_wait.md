@@ -25,8 +25,8 @@ POST /project/context/tasks[{task index}]/release_wait
    - 200 : OK
    - 400 : Bad Request
    - 403 : Forbidden
-     - 상기 필요 조건 불충족
    - 404 : Not Found
+   - WAIT 강제 해제 설정이 비활성화된 경우: `V70.00-02`부터 HTTP 400, 이전 버전은 HTTP 403.
 
 2) response-body
 	<div style="width: fit-content;">
