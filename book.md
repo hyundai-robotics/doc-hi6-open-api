@@ -5774,8 +5774,7 @@ POST /project/context/tasks[0]/release_wait
 ##### status code
 
 - 200 : Request succeeded
-- 403 : Request failed
-  -  Failure to meet the above requirements
+- If the wait-release setting is disabled: HTTP 400 from `V70.00-02` onward; HTTP 403 on earlier versions.
 
 ##### error code
 - -1442069 : User environment configuration error. Please ensure that all prerequisite requirements are satisfied
