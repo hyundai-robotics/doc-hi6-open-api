@@ -2511,11 +2511,17 @@ Normal Mode
 {}
 ```
 
-Properties added after `70.06-00`
+Properties from `70.06-00`
 
 Agility Mode
 ```json
 {"agility_mode": true, "agility_freq": 30}
+```
+
+Trajectory Mode with Force Control (planned for `70.06-00` and later)
+
+```json
+{"fctrl_mode": true}
 ```
 
 </div>
@@ -2527,6 +2533,9 @@ Agility Mode
 | --------- |------------ | -------- | -------- | -------- |
 | agility_mode | Optional|boolean|false|Returns a 400 Bad Request error if an invalid type (e.g., string) is assigned.|
 | agility_freq | Optional|integer|20|Automatically applied as the default frequency if omitted. Returns a 400 Bad Request error if it falls outside the controller's physical allowance range (0 ~ 500) or if an invalid type is assigned.|
+| `fctrl_mode` | Optional | boolean | `false` | Set to `true` to select trajectory mode with force control. Set to `false` or omit it to select normal trajectory mode. When initialization is performed, a non-boolean value such as a string returns 400 Bad Request. |
+
+`fctrl_mode` selects the trajectory mode; initialization alone does not start force control. Force control must be configured on the controller and requires a license (see 4.2.13 `fctrl_run`).
 
 </div>
 
