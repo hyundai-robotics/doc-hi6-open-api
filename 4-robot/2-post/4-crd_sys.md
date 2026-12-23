@@ -14,7 +14,17 @@ POST /project/robot/crd_sys
 
 ##### request-body
 
-- [좌표계](../../99-schema/crdsys.md)
+`val`은 조그 좌표계의 종류를 지정합니다.
+
+| `val` | 조그 좌표계 |
+|:---:|:---|
+| `-1` | 다음 좌표계 |
+| `0` | 축 좌표계 |
+| `1` | 직교 좌표계 |
+| `2` | 사용자 좌표계 |
+| `3` | 툴 좌표계 |
+
+**`val=2`(사용자 좌표계)를 사용할 때:** TP의 **조건설정 → 9: 사용자 좌표계 지정**에서 사용할 좌표계 번호를 미리 지정합니다.
 
 ##### response
 
@@ -31,7 +41,7 @@ POST /project/robot/crd_sys
 	```json
 	{
 		"_type": "JObject",
-		"cur_crd": 1,
+		"cur_crd": 2,
 		"ucrd_no": 1
 	}
 	```
@@ -39,12 +49,14 @@ POST /project/robot/crd_sys
 
 ##### 사용 예
 
+TP에서 사용자 좌표계 1번을 지정한 경우의 예입니다.
+
 ```json
 POST /project/robot/crd_sys
 
 request-body
 {
-	"val": 1
+	"val": 2
 }
 ```
 </div>
@@ -69,11 +81,11 @@ def post_crd_sys(x: int = 0) -> requests.Response:
     return response
 
 
-print(post_crd_sys(1))
+print(post_crd_sys(2))
 ```
 ```sh
 $python test.py
-(200, {'_type': 'JObject', 'cur_crd': 1, 'ucrd_no': 0})
+(200, {'_type': 'JObject', 'cur_crd': 2, 'ucrd_no': 1})
 ```
 
 </div>
