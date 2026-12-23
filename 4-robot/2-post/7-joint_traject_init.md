@@ -74,11 +74,19 @@ POST /project/robot/trajectory/joint_traject_init
 {"agility_mode": true, "agility_freq": 30} : 민첩 모드
 ```
 
+힘제어 병행 궤적 모드 (`70.06-00` 이상 지원 예정)
+
+```json
+{"fctrl_mode": true}
+```
 
 | 파라미터명| 속성 | 타입 | 기본값 | 설명 및 제약 조건|
 | ----- | ------ | ------ | ------ | ------|
 | `agility_mode` | Optional | boolean |  false | string 등 잘못된 타입 대입 시 400 Bad Request 에러를 반환 |
 | `agility_freq` | Optional | integer | 20 | 생략 시 기본 디폴트 주파수로 자동 적용. 제어기 물리 허용 범위(0 ~ 500)를 벗어나거나 잘못된 타입 대입 시 400 Bad Request 에러를 반환 |
+| `fctrl_mode` | Optional | boolean | `false` | `true`이면 힘제어 병행 궤적 모드로 설정합니다. `false` 또는 생략 시 일반 궤적 모드로 설정합니다. 초기화가 수행될 때 문자열 등 boolean이 아닌 값을 보내면 400 Bad Request를 반환합니다. |
+
+`fctrl_mode`는 궤적 모드 설정이며, 초기화 요청만으로 힘제어를 시작하지 않습니다. 힘제어 환경 설정과 라이선스가 필요합니다(4.2.13 `fctrl_run` 참조).
 
 
 </div>
