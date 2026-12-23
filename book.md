@@ -2230,14 +2230,24 @@ POST /project/robot/crd_sys
 
 ##### request-body
 
-- [Coordinate system](../../99-schema/crdsys.md)
+`val` selects the jog coordinate system.
+
+| `val` | Jog coordinate system |
+|:---:|:---|
+| `-1` | Next coordinate system |
+| `0` | Axis coordinate system |
+| `1` | Cartesian coordinate system |
+| `2` | User coordinate system |
+| `3` | Tool coordinate system |
+
+**For `val=2` (user coordinate system):** Set the coordinate system number in advance on the teach pendant under **Condition Setting → 9: Select user Coordinate System Designation**.
 
 ##### response-body
 
 ```json
 {
   "_type": "JObject",
-  "cur_crd": 1,
+  "cur_crd": 2,
   "ucrd_no": 1
 }
 ```
@@ -2245,12 +2255,14 @@ POST /project/robot/crd_sys
 
 ##### Example
 
+This example assumes that user coordinate system 1 is selected on the teach pendant.
+
 ```json
 POST /project/robot/crd_sys
 
 request-body
 {
-  "val": 1
+  "val": 2
 }
 ```
 
@@ -2268,7 +2280,7 @@ def post_crd_sys(x: int = 0) -> int:
     response = requests.post(url = base_url + path_parameter, headers = head, json = body)
     return response.status_code
 
-print(f"response: {post_crd_sys(1)}")
+print(f"response: {post_crd_sys(2)}")
 ```
 ```sh
 $python test.py
